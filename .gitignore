@@ -17,13 +17,11 @@ build/
 .DS_Store
 Thumbs.db
 
-# Ignore all .md files except README.md
+# Ignore all .md files except README.md and SANITIZATION_GUIDE.md
 *.md
 !README.md
+!sunshine_backup/SANITIZATION_GUIDE.md
 
-# Sunshine backup — ignore actual config files (contain tokens/UUIDs)
-# Only keep the sanitization guide tracked
-sunshine_backup/*.json
-sunshine_backup/*.conf
-sunshine_backup/*.log
+# Sunshine backup — only ignore sensitive/ephemeral files
 sunshine_backup/*.old
+sunshine_backup/*.bak

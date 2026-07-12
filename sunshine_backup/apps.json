@@ -1,0 +1,78 @@
+{
+    "apps": [
+        {
+            "image-path": "desktop.png",
+            "name": "Desktop"
+        },
+        {
+            "detached": [
+                "setsid steam steam://open/bigpicture"
+            ],
+            "image-path": "steam.png",
+            "name": "Steam Big Picture",
+            "prep-cmd": [
+                {
+                    "do": "",
+                    "undo": "setsid steam steam://close/bigpicture"
+                }
+            ]
+        },
+        {
+            "auto-detach": true,
+            "cmd": "",
+            "elevated": false,
+            "exclude-global-prep-cmd": false,
+            "exit-timeout": 5,
+            "image-path": "PLACEHOLDER_ICON",
+            "name": "Virtual",
+            "output": "",
+            "prep-cmd": [
+                {
+                    "do": "sh -c \"hyprctl keyword monitor HEADLESS-2,${SUNSHINE_CLIENT_WIDTH}x${SUNSHINE_CLIENT_HEIGHT}@${SUNSHINE_CLIENT_FPS},auto,1\"",
+                    "undo": "hyprctl keyword monitor HEADLESS-2,disable"
+                },
+                {
+                    "do": "hyprctl keyword monitor eDP-1,disable",
+                    "undo": "hyprctl keyword monitor DP-1,3440x1440@144, 1920x0, 1, vrr, 1"
+                }
+            ],
+            "wait-all": true
+        },
+        {
+            "auto-detach": true,
+            "cmd": "",
+            "elevated": false,
+            "exclude-global-prep-cmd": false,
+            "exit-timeout": 5,
+            "image-path": "PLACEHOLDER_ICON",
+            "name": "Virtual Deck",
+            "output": "",
+            "prep-cmd": [
+                {
+                    "do": "sh -c \"hyprctl keyword monitor HEADLESS-2,${SUNSHINE_CLIENT_WIDTH}x${SUNSHINE_CLIENT_HEIGHT}@${SUNSHINE_CLIENT_FPS},auto,1\"",
+                    "undo": "hyprctl keyword monitor HEADLESS-2,disable"
+                },
+                {
+                    "do": "sh -c \"hyprctl keyword monitor HDMI-A-1,disable ; hyprctl keyword monitor DP-2,disable ; sleep 1 ; hyprctl keyword monitor DP-1,disable\"",
+                    "undo": "hyprctl reload"
+                },
+                {
+                    "do": "GAME_SESSION_MANAGER/start_session.sh",
+                    "undo": "pkill -f game_session.py"
+                },
+                {
+                    "do": "hyprctl dispatch workspace 7",
+                    "undo": "hyprctl dispatch workspace 2"
+                },
+                {
+                    "do": "setsid steam steam://open/bigpicture",
+                    "undo": "setsid steam steam://close/bigpicture"
+                }
+            ],
+            "wait-all": true
+        }
+    ],
+    "env": {
+        "PATH": "$(PATH):$(HOME)/.local/bin"
+    }
+}
