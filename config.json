@@ -1,0 +1,11 @@
+{
+    "steam_classes": ["steam"],
+    "ignored_classes": ["steam", "waybar", "rofi", "dunst", "xdg-desktop-portal"],
+    "game_workspace": 7,
+    "steam_workspace": "special:steam",
+    "power_saver_enabled": true,
+    "shutdown_guard_enabled": false,
+    "shutdown_window_start": 23,
+    "shutdown_window_end": 2,
+    "shutdown_idle_minutes": 15
+}

@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+*.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Ignore all .md files except README.md
+*.md
+!README.md
+
+# Sunshine backup — ignore actual config files (contain tokens/UUIDs)
+# Only keep the sanitization guide tracked
+sunshine_backup/*.json
+sunshine_backup/*.conf
+sunshine_backup/*.log
+sunshine_backup/*.old
